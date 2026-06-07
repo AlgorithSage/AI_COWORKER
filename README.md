@@ -25,11 +25,20 @@ This workflow uses different specialized AI agents (like Product Manager, Archit
 - `@PM` (Product Manager) - Defines requirements (PRD).
 - `@GUARD` - Checks PRD for critical risks.
 - `@ARCH` - Plans the system architecture.
-- `@DESIGN` - Creates UI/UX design tokens and flows.
-- `@FE` / `@BE` - Frontend and Backend Engineers (the builders).
+- `@DESIGN` - Creates UI/UX design tokens and flows (updated with AG-UI interaction patterns).
+- `@FE` / `@BE` - Frontend and Backend Engineers (the builders). `@FE` is fully upgraded with AG-UI streaming & AgenticGenUI component capabilities.
 - `@SEC`, `@ETHICS`, `@QA` - The "Gates" that audit the code for security, ethics, and quality.
 - `@OPS` - Deploys to staging/production.
 - `@DATA` - Analyzes post-launch metrics.
-- `@DEBUGGER` - The elite incident-response agent for fixing bugs.
+- `@DEBUGGER` - The elite incident-response agent for fixing logical bugs and RCA.
+- `@REPAIR` - Surgical syntax, compiler, lint, and TypeScript type error corrector.
 
 **To get started, read `PLAYBOOK.md`—it shows you the exact copy-paste commands to orchestrate these agents successfully.**
+
+---
+
+## Recent Updates
+
+- **AG-UI Protocol Awareness**: The `@FE` and `@DESIGN` agents now natively support the CopilotKit AG-UI protocol, standardizing event-driven streaming, human-in-the-loop checkpoints, and RFC 6902 JSON Patch state synchronization.
+- **AgenticGenUI Component Integration**: Integrated knowledge of AgenticGenUI's 45 pre-existing high-fidelity React components (charts, kanban boards, metrics, workflows, etc.) for direct dynamic rendering.
+- **Dedicated `@REPAIR` Agent**: Added a reactive, on-demand code repair specialist (`Error_corrector.md`) to resolve syntactic, compiler, dependency, type, and linting errors surgically.
