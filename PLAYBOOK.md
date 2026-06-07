@@ -122,6 +122,11 @@ SESSION 12: @DEBUGGER (incident response)
 ├── Input:  Error logs, broken backend/frontend code, QA test failures
 ├── Prompt: Paste elite_debugger.md content as system prompt
 ├── Output: RCA and fixed code (save to shared_memory/incident_reports/RCA_REPORT.md)
+│
+SESSION 13: @REPAIR (syntactic & type repair)
+├── Input:  Compiler error logs, lint warnings, tsc diagnostics, syntax failures
+├── Prompt: Paste Error_corrector.md content as system prompt
+├── Output: Surgical code fixes (save to shared_memory/incident_reports/REPAIR_LOG.md)
 ```
 
 ---
@@ -223,7 +228,8 @@ your-project/
 │   ├── deployment/
 │   │   └── DEPLOY_LOG.md       ← @OPS output
 │   ├── incident_reports/
-│   │   └── RCA_REPORT.md       ← @DEBUGGER output
+│   │   ├── RCA_REPORT.md       ← @DEBUGGER output
+│   │   └── REPAIR_LOG.md       ← @REPAIR output
 │   └── logs/
 │       └── PIPELINE_LOG.md     ← Running log of all agent outputs
 ├── src/                        ← Actual code

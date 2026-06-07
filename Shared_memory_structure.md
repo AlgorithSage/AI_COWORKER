@@ -115,6 +115,14 @@
             "states": ["default", "hover", "active", "disabled", "loading", "error", "empty"],
             "props": [],
             "accessibility": [],
+            "ag_ui_role": "static | event_consumer | tool_handler | hitl_control | generative_renderer | activity_display",
+            "interaction_triggers": [
+              {
+                "event": "click | drag | submit | etc",
+                "action": "approveWorkflowStep | updateKanbanBoard | etc",
+                "payload_schema": {}
+              }
+            ],
             "responsive_behavior": ""
           }
         ],
@@ -138,6 +146,7 @@
             "name": "",
             "code_path": "",
             "dependencies": [],
+            "ag_ui_role": "static | event_consumer | tool_handler | hitl_control | generative_renderer | activity_display",
             "test_status": "PASS | FAIL | UNTESTED"
           }
         ],
@@ -145,6 +154,12 @@
         "state_management": "",
         "performance_notes": "",
         "accessibility_status": "",
+        "ag_ui_integration": {
+          "tools_defined": [],
+          "events_handled": [],
+          "state_sync_method": "snapshot_only | snapshot_and_delta | none",
+          "hitl_patterns": []
+        },
         "version": 1
       },
 
@@ -291,7 +306,8 @@
       "@QA":     { "status": "IDLE | ACTIVE | DONE | BLOCKED", "last_run": "" },
       "@OPS":    { "status": "IDLE | ACTIVE | DONE | BLOCKED", "last_run": "" },
       "@DATA":   { "status": "IDLE | ACTIVE | DONE | BLOCKED", "last_run": "" },
-      "@DEBUGGER": { "status": "IDLE | ACTIVE | DONE | BLOCKED", "last_run": "" }
+      "@DEBUGGER": { "status": "IDLE | ACTIVE | DONE | BLOCKED", "last_run": "" },
+      "@REPAIR": { "status": "IDLE | ACTIVE | DONE | BLOCKED", "last_run": "" }
     }
   }
 }
@@ -315,6 +331,7 @@
 | `@OPS` | `tests`, `backend`, `frontend` | `deployment` |
 | `@DATA` | `deployment` | `logs` |
 | `@DEBUGGER` | `logs`, `frontend`, `backend`, `tests`, `architecture` | `incident_reports` |
+| `@REPAIR` | `logs`, `frontend`, `backend`, `tests`, `architecture` | `incident_reports`, `logs` |
 
 ---
 

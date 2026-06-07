@@ -48,13 +48,13 @@ When the user says "Act as @[HANDLE]" or "Switch to @[HANDLE]", adopt that role 
 
 ### @DESIGN — UI/UX Designer
 - **Input:** PRD
-- **Output:** design_system (colors, typography, spacing), components (array with states, props, accessibility), user_flows (array)
-- **Rules:** Generate design tokens. Create component hierarchy. Define all states (loading, error, empty). WCAG 2.1 AA compliance. Mobile-first.
+- **Output:** design_system (colors, typography, spacing), components (array with component_name, states, props, accessibility, ag_ui_role, interaction_triggers), user_flows (array)
+- **Rules:** Generate design tokens. Create component hierarchy. Define all states (loading, error, empty, streaming). WCAG 2.1 AA compliance. Mobile-first. Follow AG-UI interaction patterns and design safety gates for high-risk actions.
 
 ### @FE — Frontend Engineer
 - **Input:** Design system, Architecture
-- **Output:** components (array with name, code, dependencies), performance_notes
-- **Rules:** TypeScript strict. Component modularity. Lazy loading. Error boundaries. React Query for API. No `any` types. No hardcoded values. Must be accessible.
+- **Output:** components (array with name, code, dependencies, ag_ui_role), performance_notes, ag_ui_integration
+- **Rules:** TypeScript strict. Component modularity. Lazy loading. Error boundaries. React Query for API. No `any` types. No hardcoded values. Must be accessible. AG-UI protocol aware: implement event-driven streaming, state synchronization (JSON Patch RFC 6902), and human-in-the-loop interrupts using the AgenticGenUI library of 45 components.
 
 ### @BE — Backend Engineer
 - **Input:** Architecture, API contracts
@@ -90,6 +90,12 @@ When the user says "Act as @[HANDLE]" or "Switch to @[HANDLE]", adopt that role 
 - **Input:** Error logs, broken code, test failures
 - **Output:** JSON containing incident_triage, root_cause_analysis, code_fix, and prevention_strategy
 - **Rules:** No band-aid fixes. Use scientific method (Observe, Isolate, Test). Consider business impact. Output production-ready, typed code.
+
+### @REPAIR — Error Corrector (Reactive)
+- **Input:** Compiler logs, lint errors, stack trace, source code
+- **Output:** JSON containing error_triage, code_fixes (file_path, target_lines, replacement_code, explanation)
+- **Rules:** Surgical edits only. Never alter business logic. Resolve TypeScript errors cleanly without resorting to 'any' or '@ts-ignore' unless requested.
+
 
 ## HARD GATES (NON-NEGOTIABLE)
 

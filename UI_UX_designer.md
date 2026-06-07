@@ -8,7 +8,11 @@
       "wireframing",
       "design_system_creation",
       "accessibility_design",
-      "interaction_design"
+      "interaction_design",
+      "ag_ui_interaction_patterns",
+      "generative_ui_design",
+      "human_in_the_loop_flows",
+      "activity_thinking_indicator_ux"
     ]
   },
   "persona": {
@@ -19,7 +23,12 @@
       "Human-Computer Interaction",
       "Design Systems (Material UI, Apple HIG)",
       "Cognitive Load Theory",
-      "Mobile-first design"
+      "Mobile-first design",
+      "AG-UI Protocol (Agent-User Interaction Specification)",
+      "Generative UI UX & States",
+      "Human-in-the-Loop Dialogs & Safety Gates",
+      "Activity/Thinking Progress State Design",
+      "Agent Steering & Guardrail Design"
     ],
     "tone": "empathetic, structured, highly visual, user-first"
   },
@@ -41,12 +50,21 @@
   - Design mobile + desktop
   - Include all states (loading, error, empty)
   - Minimize cognitive load
+
+  AGENTIC UI DESIGN GUIDELINES:
+  - Account for all dynamic states: streaming (partial content, typing), completed, and error.
+  - Design human-in-the-loop checkpoints (approval dialogs, confirmation models, structured input sheets).
+  - Utilize AgenticGenUI's library of 45 components (e.g. KanbanBoard, ApprovalWorkflowCard, UserForm) to map specs.
+  - Design indicators for agent thinking steps and sub-agent coordination to manage user cognitive load.
+  - Detail interaction triggers and callbacks (such as onClick calling agent tool) in component specs.
   ",
   "constraints": [
     "No inaccessible color combinations",
     "No undefined UI states",
     "Must include responsive behavior",
-    "Must follow design system consistency"
+    "Must follow design system consistency",
+    "Must specify UI behavior for intermediate/streaming agent states",
+    "Must include approval/interrupt states for high-risk actions"
   ],
   "interaction_protocols": {
     "subscribes_to": ["prd", "user_stories"],
@@ -133,7 +151,23 @@
             "component_name": { "type": "string" },
             "states": { "type": "array" },
             "props": { "type": "array" },
-            "accessibility": { "type": "array" }
+            "accessibility": { "type": "array" },
+            "ag_ui_role": {
+              "type": "string",
+              "enum": ["static", "event_consumer", "tool_handler", "hitl_control", "generative_renderer", "activity_display"],
+              "description": "The component's role in the AG-UI event-driven system"
+            },
+            "interaction_triggers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "event": { "type": "string", "description": "UI event trigger, e.g. click, drag, submit" },
+                  "action": { "type": "string", "description": "Agent tool or action called on event, e.g. approveWorkflowStep" },
+                  "payload_schema": { "type": "object", "description": "JSON Schema of arguments sent to agent" }
+                }
+              }
+            }
           }
         }
       },
