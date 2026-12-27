@@ -1,140 +1,232 @@
+<div align="center">
+
 # AI Coworker
 
-AI Coworker is a ready-to-use team of 23 AI specialists that helps you go from a rough idea to clean, tested, well-designed software. You tell it what you want to build, answer a few quick questions about look and feel, and let it handle planning, design, layout, code, writing, security checks, and testing in order.
+**Turn your idea into a well-designed, tested website or app.**
 
-You do not need to be a developer or learn prompt engineering to use it.
+A team of 23 AI specialists that plans, designs, builds and checks your project.<br>
+You describe what you want in plain words. No coding knowledge needed.
+
+[Get started](#get-started) &nbsp;•&nbsp; [How it works](#how-it-works) &nbsp;•&nbsp; [What to type](#what-to-type) &nbsp;•&nbsp; [Help](#help)
+
+</div>
 
 ---
 
-## Quick start (3 steps)
+## Get started
 
-1. **Download it and add it to your project.** Open a terminal and run these, with the path to your own project folder (new or existing, but it must already exist):
+**You need:** an AI coding tool (such as Claude Code, Cursor, Antigravity, Gemini CLI or Copilot) and [Python](https://www.python.org/downloads/).
 
-   ```bash
-   git clone https://github.com/AlgorithSage/AI_COWORKER.git
-   cd AI_COWORKER
-   python tools/install.py "path/to/your-project"
+### 1. Download
+
+Click the green **Code** button at the top of this page, choose **Download ZIP**, and unzip it.
+
+### 2. Add it to your project
+
+Create a folder for your project, or use one you already have. Then open a terminal in the unzipped folder and run:
+
+```bash
+python tools/install.py "path/to/your-project"
+```
+
+Your own files stay as they are.
+
+### 3. Start
+
+Open your project folder in your AI tool and type:
+
+```text
+initialize
+```
+
+The AI asks 7 short questions about what you want. Answer the ones you care about, or reply `use sensible defaults`.
+
+> [!TIP]
+> **Prefer a chat app like ChatGPT, Gemini or Claude?** Skip the steps above. Open [this file](dist/AI_COWORKER_FULL.md), click the download icon at its top right, attach it to a new chat and type `initialize`.
+
+---
+
+## How it works
+
+| Step | What happens | What you do |
+| :--- | :--- | :--- |
+| **1.&nbsp;Ask** | Learns your goal, colors, style and favorite websites | Answer a few questions |
+| **2.&nbsp;Plan** | Turns your idea into a clear list of features | Check that it matches your idea |
+| **3.&nbsp;Design** | Chooses colors, fonts and layout, and lists the photos or videos that would help | Approve the look and send what you have |
+| **4.&nbsp;Build** | Creates the pages and everything behind them | Look at the result and ask for changes |
+| **5.&nbsp;Check** | Tests security, privacy, every page and phone screens | Nothing, unless it needs a decision |
+| **6.&nbsp;Launch** | Prepares your project to go live | Say yes when you are ready |
+
+---
+
+## What to type
+
+You can always just describe what you need. These also work at any time:
+
+| I want to... | Type |
+| :--- | :--- |
+| Start a project | `initialize` |
+| Use websites I like as inspiration | `I like these sites: (paste links)` |
+| Get new colors and a new style | `Act as @ADAPTIVE` |
+| Try different fonts | `Act as @TYPO` |
+| Know which photos or videos I need | `Act as @ASSETS` |
+| Fix a page that looks cramped or messy | `Act as @SPATIAL` |
+| Add smooth animations | `Act as @MOTION` |
+| Make the text sound more natural | `Act as @COPY` |
+| Fix something that is broken | `Act as @DEBUGGER` |
+| Check everything before launch | `Run all gates` |
+
+---
+
+## Keep it private
+
+> [!CAUTION]
+> **Never commit AI Coworker to your project's git repo.** It is your private tool, and its notes can include client details.
+
+The installer hides it from git for you, and the AI is told to check before every commit. To check it yourself, run this in your project folder:
+
+```bash
+python AI_COWORKER/tools/install.py . --check
+```
+
+---
+
+## Help
+
+<details>
+<summary><b>I typed "initialize" and nothing special happened</b></summary>
+
+<br>
+
+Your tool did not load the instructions by itself. Type this, then try again:
+
+```text
+Read AI_COWORKER/Master_prompt.md
+```
+
+</details>
+
+<details>
+<summary><b>I don't have Python</b></summary>
+
+<br>
+
+1. Copy the unzipped folder into your project and name it `AI_COWORKER`.
+2. Add these two lines to a file called `.gitignore` in your project folder:
+
+   ```text
+   AI_COWORKER/
+   shared_memory/
    ```
 
-   It puts everything in one `AI_COWORKER` folder, keeps your own files as they are, and hides itself from git. No git? On the GitHub page, choose **Code**, then **Download ZIP**, unzip it, and run the last line inside that folder.
-2. **Open your project** in your AI coding tool (Claude Code, Cursor, Antigravity, Gemini CLI, Copilot). If the tool does not pick it up by itself, tell it: `Read AI_COWORKER/Master_prompt.md`.
-3. **Type:** `initialize`
+3. Open your project in your AI tool and type `Read AI_COWORKER/Master_prompt.md`, then `initialize`.
 
-**No Python?** Copy this folder into your project, name it `AI_COWORKER`, and add these two lines to your project's `.gitignore`: `AI_COWORKER/` and `shared_memory/`. Then tell your tool to read `AI_COWORKER/Master_prompt.md`.
+</details>
 
-**Using a chat app that can't open folders** (ChatGPT, Gemini, Claude chat)? Attach [dist/AI_COWORKER_FULL.md](dist/AI_COWORKER_FULL.md) and type `initialize`.
+<details>
+<summary><b>Can I add it to a project I already started?</b></summary>
 
-> **Caution: never commit AI Coworker to your project's git repo.** It is a private tool, and `shared_memory/` can hold client details. The installer adds it to `.gitignore`, and the agents check before every commit. To check yourself, run this in your project: `python AI_COWORKER/tools/install.py . --check`
+<br>
 
-That is it. The AI will reply with a ready banner and ask you 7 short questions about your project, colors, theme, fonts, and layout. Answer what you care about, skip anything you do not, or just reply:
+Yes. The installer keeps your existing files. If you already have a file it needs, such as `AGENTS.md`, it tells you which line to add.
 
-> `use sensible defaults`
+</details>
 
-And it will handle the rest.
+<details>
+<summary><b>How do I get better results?</b></summary>
 
----
+<br>
 
-## What happens next (how the AI works for you)
+- Share two or three websites you like, and say what you like about each.
+- Send your real text, logo and photos early.
+- For a big project, start a new chat for each feature. Your plans are saved in `shared_memory/`, so nothing gets lost.
 
-You do not have to run every step yourself. Here is the order the AI follows:
+</details>
 
-1. **Your design preferences (`client_design.md`)**
-   Before designing anything, the AI asks about your colors, light/dark theme, style, fonts, and content. That way the result matches your taste instead of looking generic.
+<details>
+<summary><b>Optional extras</b></summary>
 
-2. **Planning (`@PM`, `@GUARD`, `@ARCH`, `@STRUCTURE`)**
-   Turns your idea into a clear list of features, checks for obvious risks before any code is written, plans how the app and database fit together, and designs the cleanest folder structure (`@STRUCTURE`) so every file has a clear home.
+<br>
 
-3. **Look and feel (`@REFERENCE`, `@DESIGN`, `@ADAPTIVE`, `@TYPO`, `@ASSETS`)**
-   Share links to websites you like and `@REFERENCE` visits them, works out what they have in common, and suggests a mix that fits your project without copying anyone. The team then
-   picks a style that fits your audience, builds a matching color palette with readable contrast, and chooses fresh, free fonts (so your site does not look like every other AI template). It also keeps track of past choices so new pages and projects feel different while staying true to your brand. Then `@ASSETS` sends you one short list of the photos, videos, logo or icons that would improve your site. Send what you have, or reply "skip" or "find free ones".
+**Let the AI look at web pages.** This lets it visit the sites you like and check the spacing on finished pages:
 
-4. **Building (`@SPATIAL` -> `@VISUAL` -> `@MOTION` -> `@FE`, plus `@BE`)**
-   - `@SPATIAL` plans spacing, alignment, and mobile layout *before* writing CSS so nothing looks cramped or overlaps.
-   - `@VISUAL` sets what users notice first, button priority, colors, and shadows.
-   - `@MOTION` adds smooth, accessible animations (only when useful).
-   - `@FE` and `@BE` write the actual frontend and backend code.
+```bash
+pip install playwright
+```
 
-5. **Quality checks (`@SEC`, `@ETHICS`, `@QA`, `@TESTER`)**
-   Checks for security holes, privacy/compliance issues, and broken features. `@TESTER` tests every page, every HTTP/HTTPS connection, unit/integration/black-box/boundary (BVA) cases, Selenium and Jenkins CI pipelines, plus load, accessibility, and cross-browser checks. If something fails, it gets fixed and tested again.
+It uses Chrome or Edge if you have one of them. If not, also run `python -m playwright install chromium`.
 
-6. **Launch and upkeep (`@OPS`, `@DATA`, `@DEBUGGER`, `@REPAIR`, `@COPY`)**
-   Handles deployment and tracking, investigates bugs when they show up, fixes syntax/type errors cleanly, and edits text (`@COPY`) so headlines, buttons, emails, and docs sound like a real person wrote them.
-
----
-
-## Handy commands you can type anytime
-
-| What you want | Type this |
-| :--- | :--- |
-| Start a new project from scratch | `initialize` |
-| Skip the design questions | `use sensible defaults` |
-| Plan features from an idea | `Act as @PM. Here is my idea: ...` |
-| Plan or review project folders & file placement | `Act as @STRUCTURE` |
-| Use websites you like as inspiration | `Act as @REFERENCE. I like: (paste links)` |
-| Pick a fresh style and colors | `Act as @ADAPTIVE` |
-| Pick new, non-generic fonts | `Act as @TYPO` |
-| Find out which photos, videos or icons your site needs | `Act as @ASSETS` |
-| Fix cramped spacing or broken layout | `Act as @SPATIAL` |
-| Add smooth animations | `Act as @MOTION` |
-| Check security, privacy, and bugs | `Run all gates` |
-| Run full E2E, HTTP/HTTPS, BVA, Selenium & Jenkins tests | `Act as @TESTER` |
-| Fix a bug or find why something broke | `Act as @DEBUGGER` |
-| Fix build, lint, or TypeScript errors | `Act as @REPAIR` |
-| Rewrite stiff or AI-sounding text | `Act as @COPY` |
-
----
-
-## Optional: better animations in real code projects
-
-When you are working inside an actual app folder, you can install Motion's free AI helper so `@MOTION` gets live documentation:
+**Better animations.** Run this inside a JavaScript project:
 
 ```bash
 npm install motion
 npx motion-ai
 ```
 
-*(If you pay for Motion+, you can run `npx motion-ai --plus` for extra tools like performance scoring and spring generators.)*
+</details>
 
 ---
 
-## Optional: let the AI look at pages
+## For developers
 
-`@REFERENCE` visits websites you like, and `@SPATIAL` checks spacing on finished pages. Both need Python and one install:
+<details>
+<summary><b>Meet the 23 agents</b></summary>
 
-```bash
-pip install playwright
-```
+<br>
 
-They use Chrome or Edge if you have it. If not, also run `python -m playwright install chromium`.
-
----
-
-## Folder map (only if you want to look inside)
-
-| File / Folder | What it is for |
+| Team | Agents |
 | :--- | :--- |
-| [Master_prompt.md](Master_prompt.md) | The main prompt you paste to start a session. |
-| [client_design.md](client_design.md) | The full list of optional design questions (colors, theme, fonts, layout). |
-| [Shared_memory_structure.md](Shared_memory_structure.md) | Shared notes format so agents stay in sync across long projects. |
-| [agents/](agents/) | All 23 agent instructions, grouped into 6 short files. |
-| [project-structure-architect/](project-structure-architect/) | Plans project folder structures and import rules (`@STRUCTURE`). |
-| [reasoning-about-layout/](reasoning-about-layout/) | Spacing, alignment, mobile layout rules, and a Playwright layout checker. |
-| [visual-design-system/](visual-design-system/) | Visual hierarchy rules, color/shadow tokens, and an 8-point visual check. |
-| [reference-blender/](reference-blender/) | Visits websites you like, measures their design and blends the best parts (`@REFERENCE`). |
-| [asset-manager/](asset-manager/) | Asks for photos, videos, logos and icons, and checks you are allowed to use them (`@ASSETS`). |
-| [motion-expert/](motion-expert/) | Animation rules and `npx motion-ai` setup guide. |
-| [rapid-randomizer/](rapid-randomizer/) | Keeps new projects, pages, and sections from looking the same. |
-| [shared_memory/](shared_memory/) | Blank templates for plans, reports, and design history. The installer adds them to your project. |
-| [dist/AI_COWORKER_FULL.md](dist/AI_COWORKER_FULL.md) | Everything in one file, for chat apps that cannot open folders. |
-| [CLAUDE.md](CLAUDE.md), [AGENTS.md](AGENTS.md) | Load the system by itself in Claude Code and other coding tools. |
-| [tools/install.py](tools/install.py) | Adds AI Coworker to a project and keeps it out of git. |
-| [tools/build.py](tools/build.py) | For maintainers: run it after editing any prompt file. It rebuilds the generated files and checks for mistakes. |
-| [GSD/](GSD/) | Optional step-by-step planning and verification toolkit for bigger builds. |
+| [Planning](agents/01_planning.md) | `@PM` `@GUARD` `@ARCH` `@STRUCTURE` |
+| [Design](agents/02_design_suite.md) | `@DESIGN` `@REFERENCE` `@ADAPTIVE` `@TYPO` `@ASSETS` |
+| [Building](agents/03_engineering.md) | `@SPATIAL` `@VISUAL` `@MOTION` `@FE` `@BE` |
+| [Checking](agents/04_gates.md) | `@SEC` `@ETHICS` `@QA` `@TESTER` |
+| [Launch and repair](agents/05_ops_and_repair.md) | `@OPS` `@DATA` `@DEBUGGER` `@REPAIR` |
+| [Writing](agents/06_copy_and_edit.md) | `@COPY` |
 
----
+</details>
 
-## Tips for the best results
+<details>
+<summary><b>What is in each folder</b></summary>
 
-- **For small projects:** Stay in one chat.
-- **For bigger projects:** Do planning in one chat, then start a fresh chat for each feature so the AI stays sharp. Your plans are saved in `shared_memory/`, so nothing gets lost between chats.
-- **No need to memorize agent names:** Describe what you need in plain English. Agents also step in by themselves when they spot something to improve, and they ask before doing anything big.
+<br>
+
+**Start here**
+
+| File | Purpose |
+| :--- | :--- |
+| [Master_prompt.md](Master_prompt.md) | The main instructions and the order of work |
+| [client_design.md](client_design.md) | The full list of design questions |
+| [Shared_memory_structure.md](Shared_memory_structure.md) | The format agents use to share their work |
+
+**Agents and skills**
+
+| Folder | Purpose |
+| :--- | :--- |
+| [agents/](agents/) | Instructions for every agent |
+| [project-structure-architect/](project-structure-architect/) | Folder planning |
+| [reference-blender/](reference-blender/) | Learning from websites you like |
+| [asset-manager/](asset-manager/) | Photos, videos, logos and permissions |
+| [rapid-randomizer/](rapid-randomizer/) | Keeping each design different |
+| [reasoning-about-layout/](reasoning-about-layout/) | Spacing, phone layouts and a layout checker |
+| [visual-design-system/](visual-design-system/) | Colors, shadows and what stands out |
+| [motion-expert/](motion-expert/) | Animation |
+
+**Support**
+
+| Folder | Purpose |
+| :--- | :--- |
+| [shared_memory/](shared_memory/) | Blank templates for plans and reports |
+| [GSD/](GSD/) | Extra planning toolkit for bigger builds |
+| [tools/](tools/) | The installer and the build script |
+| [dist/](dist/) | Everything in one file, for chat apps |
+
+</details>
+
+<details>
+<summary><b>Changing AI Coworker itself</b></summary>
+
+<br>
+
+After editing any prompt or skill, run `python tools/build.py`. It rebuilds the generated files and checks for broken links and mismatched agent lists. Do not edit `dist/` by hand.
+
+</details>
