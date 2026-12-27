@@ -1,0 +1,72 @@
+{
+  "skill": "reasoning-about-layout",
+  "purpose": "Compare whether compact Chain of Symbol (CoS) planning outperforms prose planning and no skill on real web layouts.",
+  "status": "NOT_RUN",
+  "conditions": [
+    "no_skill",
+    "prose_plan_same_rules",
+    "cos_skill"
+  ],
+  "metrics": [
+    "hard_failures",
+    "tokens_used",
+    "blind_visual_preference"
+  ],
+  "tasks": [
+    {
+      "id": "eval-01-pricing-page",
+      "prompt": "Build a responsive 3-tier pricing page with a heading, feature checklists, and CTAs using plain HTML and CSS.",
+      "expected_chain": "S1-S7",
+      "must_trigger": true,
+      "results": {
+        "no_skill": null,
+        "prose_plan_same_rules": null,
+        "cos_skill": null
+      }
+    },
+    {
+      "id": "eval-02-settings-form",
+      "prompt": "Build a responsive account settings form with labels, inputs, helper text, and Cancel/Save actions using plain HTML and CSS.",
+      "expected_chain": "S1-S7",
+      "must_trigger": true,
+      "results": {
+        "no_skill": null,
+        "prose_plan_same_rules": null,
+        "cos_skill": null
+      }
+    },
+    {
+      "id": "eval-03-dashboard-sidebar",
+      "prompt": "Build a dense analytics dashboard with a fixed sidebar, 4 KPI cards, and a data table that handles 320px cleanly.",
+      "expected_chain": "S1-S7",
+      "must_trigger": true,
+      "results": {
+        "no_skill": null,
+        "prose_plan_same_rules": null,
+        "cos_skill": null
+      }
+    },
+    {
+      "id": "eval-04-cramped-card-repair",
+      "prompt": "Fix this cramped card where the icon, title, body, and link all use 16px gaps and overflow on narrow screens.",
+      "expected_chain": "S1-S5",
+      "must_trigger": true,
+      "results": {
+        "no_skill": null,
+        "prose_plan_same_rules": null,
+        "cos_skill": null
+      }
+    },
+    {
+      "id": "eval-05-one-line-padding-fix",
+      "prompt": "Change the card padding from 20px to 24px.",
+      "expected_chain": "S2-S3 only (must NOT trigger full S1-S7 chain)",
+      "must_trigger": false,
+      "results": {
+        "no_skill": null,
+        "prose_plan_same_rules": null,
+        "cos_skill": null
+      }
+    }
+  ]
+}

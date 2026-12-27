@@ -1,42 +1,129 @@
-# AI Coworker — 13-Agent Workflow
+# AI Coworker
 
-Welcome! This directory contains the **AI Coworker**, a powerful multi-agent system designed to act as your autonomous product development team.
+AI Coworker is a ready-to-use team of 23 AI specialists that helps you go from a rough idea to clean, tested, well-designed software. You tell it what you want to build, answer a few quick questions about look and feel, and let it handle planning, design, layout, code, writing, security checks, and testing in order.
 
-## Overview
-This workflow uses different specialized AI agents (like Product Manager, Architect, Frontend, Backend, Debugger, etc.) that pass work to each other using shared memory files. It's built to take a raw idea and output production-ready, fully tested code.
-
-## How to Use It (The Short Version)
-
-1. **Set up the context**: Give the AI the `Master_prompt.md` to start your session. It will load all agent personas.
-2. **Phase 1: Temporary Context**:
-   - Give the AI your initial ideas. It will output a `temporary_project_context.md`.
-3. **Phase 2: Ideation & Planning**:
-   - Run the planning agents (`@PM` → `@GUARD` → `@ARCH` → `@DESIGN`). They will use the temporary context to define requirements, risks, architecture, and UI/UX.
-4. **Phase 3: Final Context**:
-   - Once planning is complete, the AI generates a `final_project_context.md`. This becomes the single source of truth for the entire build phase.
-5. **Phase 4: Execution (Build Phase)**:
-   - Pass the Final Project Context to the building agents (`@FE` and `@BE`) using the **GSD (Get Sh*t Done)** methodology.
-6. **Phase 5: QA & Gates**:
-   - Run the code through the hard gates (`@SEC`, `@ETHICS`, `@QA`) before deployment.
-7. **Phase 6: Deploy & Maintain**:
-   - Use `@OPS` to deploy. Provide logs to `@DATA` for analytics, and test failures to `@DEBUGGER`.
-
-## The Agents
-- `@PM` (Product Manager) - Defines requirements (PRD).
-- `@GUARD` - Checks PRD for critical risks.
-- `@ARCH` - Plans the system architecture.
-- `@DESIGN` - Creates UI/UX design tokens and flows.
-- `@FE` / `@BE` - Frontend and Backend Engineers (the builders).
-- `@SEC`, `@ETHICS`, `@QA` - The "Gates" that audit the code for security, ethics, and quality.
-- `@OPS` - Deploys to staging/production.
-- `@DATA` - Analyzes post-launch metrics.
-- `@DEBUGGER` - The elite incident-response agent for fixing logical bugs and RCA.
-- `@REPAIR` - Surgical syntax, compiler, lint, and TypeScript type error corrector.
-
-**To get started, read `PLAYBOOK.md`—it shows you the exact copy-paste commands to orchestrate these agents successfully.**
+You do not need to be a developer or learn prompt engineering to use it.
 
 ---
 
-## Recent Updates
+## Quick start (3 steps)
 
-- **Dedicated `@REPAIR` Agent**: Added a reactive, on-demand code repair specialist (`Error_corrector.md`) to resolve syntactic, compiler, dependency, type, and linting errors surgically.
+1. **Open your AI coding tool** (Claude Code, Cursor, Antigravity, Gemini CLI, Copilot, or any chat AI).
+2. **Give it AI Coworker:**
+   - **Coding tools that open folders** (Claude Code, Cursor and similar): copy everything in this folder (except the hidden `.git` folder) into an empty project folder and open it. Most of them read `CLAUDE.md` or `AGENTS.md` by themselves. If yours doesn't, tell it: `Read Master_prompt.md`.
+   - **Chat apps that can't open folders** (ChatGPT, Gemini, Claude chat): attach [dist/AI_COWORKER_FULL.md](dist/AI_COWORKER_FULL.md). That one file contains every agent. `Master_prompt.md` alone is not enough there.
+3. **Type:** `initialize`
+
+Already have a project? Copy the folder in, but keep your own `README.md`, `.gitignore`, `CLAUDE.md` and `AGENTS.md`, and add the line `Read Master_prompt.md` to your `CLAUDE.md` or `AGENTS.md`.
+
+That is it. The AI will reply with a ready banner and ask you 7 short questions about your project, colors, theme, fonts, and layout. Answer what you care about, skip anything you do not, or just reply:
+
+> `use sensible defaults`
+
+And it will handle the rest.
+
+---
+
+## What happens next (how the AI works for you)
+
+You do not have to run every step yourself. Here is the order the AI follows:
+
+1. **Your design preferences (`client_design.md`)**
+   Before designing anything, the AI asks about your colors, light/dark theme, style, fonts, and content. That way the result matches your taste instead of looking generic.
+
+2. **Planning (`@PM`, `@GUARD`, `@ARCH`, `@STRUCTURE`)**
+   Turns your idea into a clear list of features, checks for obvious risks before any code is written, plans how the app and database fit together, and designs the cleanest folder structure (`@STRUCTURE`) so every file has a clear home.
+
+3. **Look and feel (`@REFERENCE`, `@DESIGN`, `@ADAPTIVE`, `@TYPO`, `@ASSETS`)**
+   Share links to websites you like and `@REFERENCE` visits them, works out what they have in common, and suggests a mix that fits your project without copying anyone. The team then
+   picks a style that fits your audience, builds a matching color palette with readable contrast, and chooses fresh, free fonts (so your site does not look like every other AI template). It also keeps track of past choices so new pages and projects feel different while staying true to your brand. Then `@ASSETS` sends you one short list of the photos, videos, logo or icons that would improve your site. Send what you have, or reply "skip" or "find free ones".
+
+4. **Building (`@SPATIAL` -> `@VISUAL` -> `@MOTION` -> `@FE`, plus `@BE`)**
+   - `@SPATIAL` plans spacing, alignment, and mobile layout *before* writing CSS so nothing looks cramped or overlaps.
+   - `@VISUAL` sets what users notice first, button priority, colors, and shadows.
+   - `@MOTION` adds smooth, accessible animations (only when useful).
+   - `@FE` and `@BE` write the actual frontend and backend code.
+
+5. **Quality checks (`@SEC`, `@ETHICS`, `@QA`, `@TESTER`)**
+   Checks for security holes, privacy/compliance issues, and broken features. `@TESTER` tests every page, every HTTP/HTTPS connection, unit/integration/black-box/boundary (BVA) cases, Selenium and Jenkins CI pipelines, plus load, accessibility, and cross-browser checks. If something fails, it gets fixed and tested again.
+
+6. **Launch and upkeep (`@OPS`, `@DATA`, `@DEBUGGER`, `@REPAIR`, `@COPY`)**
+   Handles deployment and tracking, investigates bugs when they show up, fixes syntax/type errors cleanly, and edits text (`@COPY`) so headlines, buttons, emails, and docs sound like a real person wrote them.
+
+---
+
+## Handy commands you can type anytime
+
+| What you want | Type this |
+| :--- | :--- |
+| Start a new project from scratch | `initialize` |
+| Skip the design questions | `use sensible defaults` |
+| Plan features from an idea | `Act as @PM. Here is my idea: ...` |
+| Plan or review project folders & file placement | `Act as @STRUCTURE` |
+| Use websites you like as inspiration | `Act as @REFERENCE. I like: (paste links)` |
+| Pick a fresh style and colors | `Act as @ADAPTIVE` |
+| Pick new, non-generic fonts | `Act as @TYPO` |
+| Find out which photos, videos or icons your site needs | `Act as @ASSETS` |
+| Fix cramped spacing or broken layout | `Act as @SPATIAL` |
+| Add smooth animations | `Act as @MOTION` |
+| Check security, privacy, and bugs | `Run all gates` |
+| Run full E2E, HTTP/HTTPS, BVA, Selenium & Jenkins tests | `Act as @TESTER` |
+| Fix a bug or find why something broke | `Act as @DEBUGGER` |
+| Fix build, lint, or TypeScript errors | `Act as @REPAIR` |
+| Rewrite stiff or AI-sounding text | `Act as @COPY` |
+
+---
+
+## Optional: better animations in real code projects
+
+When you are working inside an actual app folder, you can install Motion's free AI helper so `@MOTION` gets live documentation:
+
+```bash
+npm install motion
+npx motion-ai
+```
+
+*(If you pay for Motion+, you can run `npx motion-ai --plus` for extra tools like performance scoring and spring generators.)*
+
+---
+
+## Optional: let the AI look at pages
+
+`@REFERENCE` visits websites you like, and `@SPATIAL` checks spacing on finished pages. Both need Python and one install:
+
+```bash
+pip install playwright
+```
+
+They use Chrome or Edge if you have it. If not, also run `python -m playwright install chromium`.
+
+---
+
+## Folder map (only if you want to look inside)
+
+| File / Folder | What it is for |
+| :--- | :--- |
+| [Master_prompt.md](Master_prompt.md) | The main prompt you paste to start a session. |
+| [client_design.md](client_design.md) | The full list of optional design questions (colors, theme, fonts, layout). |
+| [Shared_memory_structure.md](Shared_memory_structure.md) | Shared notes format so agents stay in sync across long projects. |
+| [agents/](agents/) | All 23 agent instructions, grouped into 6 short files. |
+| [project-structure-architect/](project-structure-architect/) | Plans project folder structures and import rules (`@STRUCTURE`). |
+| [reasoning-about-layout/](reasoning-about-layout/) | Spacing, alignment, mobile layout rules, and a Playwright layout checker. |
+| [visual-design-system/](visual-design-system/) | Visual hierarchy rules, color/shadow tokens, and an 8-point visual check. |
+| [reference-blender/](reference-blender/) | Visits websites you like, measures their design and blends the best parts (`@REFERENCE`). |
+| [asset-manager/](asset-manager/) | Asks for photos, videos, logos and icons, and checks you are allowed to use them (`@ASSETS`). |
+| [motion-expert/](motion-expert/) | Animation rules and `npx motion-ai` setup guide. |
+| [rapid-randomizer/](rapid-randomizer/) | Keeps new projects, pages, and sections from looking the same. |
+| [shared_memory/](shared_memory/) | Copy this folder into a project to save plans, reports, and design history. |
+| [dist/AI_COWORKER_FULL.md](dist/AI_COWORKER_FULL.md) | Everything in one file, for chat apps that cannot open folders. |
+| [CLAUDE.md](CLAUDE.md), [AGENTS.md](AGENTS.md) | Load the system by itself in Claude Code and other coding tools. |
+| [tools/build.py](tools/build.py) | For maintainers: run it after editing any prompt file. It rebuilds the generated files and checks for mistakes. |
+| [GSD/](GSD/) | Optional step-by-step planning and verification toolkit for bigger builds. |
+
+---
+
+## Tips for the best results
+
+- **For small projects:** Stay in one chat.
+- **For bigger projects:** Do planning in one chat, then start a fresh chat for each feature so the AI stays sharp. Copy `shared_memory/` into your project so nothing gets lost between chats.
+- **No need to memorize agent names:** Just describe what you need in plain English, and the AI will switch to the right specialist.

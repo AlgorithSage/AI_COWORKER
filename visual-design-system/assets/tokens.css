@@ -1,0 +1,36 @@
+:root {
+  /* space: px values 4 8 12 16 24 32 48 64 96 128 */
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 6rem; --s-10: 8rem;
+
+  /* type: size / line-height, px 12 14 16 18 20 24 30 36 48 60 72 */
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --t-12: .75rem/1.6; --t-14: .875rem/1.6; --t-16: 1rem/1.5; --t-18: 1.125rem/1.5;
+  --t-20: 1.25rem/1.4; --t-24: 1.5rem/1.3; --t-30: 1.875rem/1.25; --t-36: 2.25rem/1.2;
+  --t-48: 3rem/1.1; --t-60: 3.75rem/1.05; --t-72: 4.5rem/1;
+  --w-normal: 400; --w-strong: 600;
+
+  /* greys, cool: more saturation toward both ends */
+  --grey-100: hsl(210 40% 97%); --grey-200: hsl(212 30% 92%); --grey-300: hsl(212 24% 84%);
+  --grey-400: hsl(213 18% 68%); --grey-500: hsl(214 15% 45%); --grey-600: hsl(215 19% 36%);
+  --grey-700: hsl(216 25% 27%); --grey-800: hsl(218 32% 18%); --grey-900: hsl(221 42% 11%);
+
+  /* primary example, blue: hue turns toward 180 when lighter, toward 240 when darker */
+  --pri-100: hsl(208 100% 96%); --pri-200: hsl(210 96% 88%); --pri-300: hsl(212 94% 77%);
+  --pri-400: hsl(214 90% 64%); --pri-500: hsl(218 82% 51%); --pri-600: hsl(221 80% 43%);
+  --pri-700: hsl(224 78% 35%); --pri-800: hsl(227 74% 27%); --pri-900: hsl(230 70% 19%);
+
+  /* states: tint for background, base for icon or solid button, deep for text on tint */
+  --bad-tint: hsl(0 90% 96%); --bad-base: hsl(0 72% 46%); --bad-deep: hsl(354 75% 27%);
+  --warn-tint: hsl(48 100% 92%); --warn-base: hsl(42 95% 50%); --warn-deep: hsl(26 85% 23%);
+  --good-tint: hsl(150 60% 94%); --good-base: hsl(155 75% 27%); --good-deep: hsl(160 80% 16%);
+
+  /* elevation: soft cast shadow + tight contact shadow that fades as height grows */
+  --e-1: 0 1px 3px hsl(221 42% 11% / .12), 0 1px 2px hsl(221 42% 11% / .20);
+  --e-2: 0 4px 8px hsl(221 42% 11% / .12), 0 2px 3px hsl(221 42% 11% / .14);
+  --e-3: 0 10px 20px hsl(221 42% 11% / .14), 0 3px 6px hsl(221 42% 11% / .08);
+  --e-4: 0 16px 32px hsl(221 42% 11% / .16), 0 5px 10px hsl(221 42% 11% / .04);
+  --e-5: 0 24px 48px hsl(221 42% 11% / .22);
+
+  --radius: 8px;
+}
