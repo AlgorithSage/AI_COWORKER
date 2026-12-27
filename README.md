@@ -8,13 +8,15 @@ You do not need to be a developer or learn prompt engineering to use it.
 
 ## Quick start (3 steps)
 
-1. **Add it to your project.** Open a terminal in this folder and run this with the path to your own project folder (new or existing):
+1. **Download it and add it to your project.** Open a terminal and run these, with the path to your own project folder (new or existing, but it must already exist):
 
    ```bash
+   git clone https://github.com/AlgorithSage/AI_COWORKER.git
+   cd AI_COWORKER
    python tools/install.py "path/to/your-project"
    ```
 
-   It puts everything in one `AI_COWORKER` folder, keeps your own files as they are, and hides itself from git.
+   It puts everything in one `AI_COWORKER` folder, keeps your own files as they are, and hides itself from git. No git? On the GitHub page, choose **Code**, then **Download ZIP**, unzip it, and run the last line inside that folder.
 2. **Open your project** in your AI coding tool (Claude Code, Cursor, Antigravity, Gemini CLI, Copilot). If the tool does not pick it up by itself, tell it: `Read AI_COWORKER/Master_prompt.md`.
 3. **Type:** `initialize`
 

@@ -26,6 +26,12 @@ START, END = f"# >>> {MARK}: never commit these", "# <<< AI Coworker"
 # Left out: this repo's own git data, files that only work at a root, and the bundle for chat apps.
 SKIP = {".git", ".claude", ".gitignore", "dist", "shared_memory", "CLAUDE.md", "AGENTS.md", "README.md", "tools"}
 
+# Files AI tools load by themselves. AGENTS.md covers most of them (Codex, Cursor, Copilot, Antigravity).
+INSTRUCTION_FILES = ["CLAUDE.local.md", "AGENTS.md", "GEMINI.md"]
+# Some tools hide git-ignored files from the AI. These files make AI Coworker readable again.
+UNHIDE_FILES = [".cursorignore", ".geminiignore"]
+UNHIDE = f"# {MARK}: lets the AI read these even though git ignores them\n!/{FOLDER}/\n!/shared_memory/\n"
+
 INSTRUCTIONS = f"""<!-- {MARK} -->
 # AI Coworker
 
@@ -34,6 +40,8 @@ Read `{FOLDER}/Master_prompt.md` and follow it for all work in this project.
 - Paths to AI Coworker's own files (`agents/`, skills, scripts) start from `{FOLDER}/`.
 - `shared_memory/` and the project's code are in the project root. Run scripts from the project root,
   for example `python {FOLDER}/rapid-randomizer/scripts/roll_variant.py`.
+- If your file tool refuses a file because git ignores it, read it with a terminal command such as `cat`
+  or `Get-Content`. If that is blocked too, ask the user to allow access. Do not guess what it says.
 - Never commit AI Coworker. Before every commit and push, run `python {FOLDER}/tools/install.py . --check`.
 """
 
@@ -48,7 +56,8 @@ def skills() -> list[pathlib.Path]:
 
 def write_ours(path: pathlib.Path, text: str, notes: list[str]) -> None:
     if path.exists() and not is_ours(path):
-        notes.append(f"Kept your own {path.name}. To load AI Coworker from it, add: Read {FOLDER}/Master_prompt.md")
+        add = f"!/{FOLDER}/ and !/shared_memory/" if path.name in UNHIDE_FILES else f"Read {FOLDER}/Master_prompt.md"
+        notes.append(f"Kept your own {path.name}. To use AI Coworker with it, add: {add}")
         return
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8", newline="\n")
@@ -56,8 +65,7 @@ def write_ours(path: pathlib.Path, text: str, notes: list[str]) -> None:
 
 def ignored_paths(project: pathlib.Path) -> list[str]:
     paths = [f"/{FOLDER}/", "/shared_memory/", "/.reference-captures/", "/CLAUDE.local.md"]
-    if is_ours(project / "AGENTS.md"):
-        paths.append("/AGENTS.md")
+    paths += [f"/{name}" for name in INSTRUCTION_FILES[1:] + UNHIDE_FILES if is_ours(project / name)]
     for skill in skills():
         if is_ours(project / ".claude" / "skills" / skill.parent.name / "SKILL.md"):
             paths.append(f"/.claude/skills/{skill.parent.name}/")
@@ -95,8 +103,10 @@ def install(project: pathlib.Path) -> list[str]:
         if source.is_file() and not copy.exists():
             copy.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, copy)
-    write_ours(project / "CLAUDE.local.md", INSTRUCTIONS, notes)
-    write_ours(project / "AGENTS.md", INSTRUCTIONS, notes)
+    for name in INSTRUCTION_FILES:
+        write_ours(project / name, INSTRUCTIONS, notes)
+    for name in UNHIDE_FILES:
+        write_ours(project / name, UNHIDE, notes)
     for skill in skills():
         name = skill.parent.name
         head = re.match(r"---\n.*?\n---\n", skill.read_text(encoding="utf-8"), re.S)[0]

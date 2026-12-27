@@ -30,7 +30,7 @@
 11. **Look before saying done:** No page is finished until it has been rendered and its screenshots viewed at phone and desktop size. Fix what looks wrong, not only what a script reports. If you cannot render, say so.
 12. **Missing tools:** If a named tool or plugin (GSD, Ralph Loop, CodeRabbit, Playwright, Motion) is not available, do the same step by hand and say which tool was missing. Never claim a check that did not run.
 13. **NEVER COMMIT AI COWORKER (strict, no exceptions in a user's project):** AI Coworker is a private tool, not part of the product.
-    - **Set up first:** Before the first commit in any project, make sure `.gitignore` lists `AI_COWORKER/`, `shared_memory/`, `.reference-captures/`, `CLAUDE.local.md`, and any `AGENTS.md` or `.claude/skills/` folders AI Coworker added. `tools/install.py` does this.
+    - **Set up first:** Before the first commit in any project, make sure `.gitignore` lists `AI_COWORKER/`, `shared_memory/`, `.reference-captures/`, `CLAUDE.local.md`, and any `AGENTS.md`, `GEMINI.md`, `.cursorignore`, `.geminiignore` or `.claude/skills/` folders AI Coworker added. `tools/install.py` does this.
     - **Check every time:** Before every commit and push, run `python AI_COWORKER/tools/install.py . --check`. If it prints `STOP`, do not commit or push. Without Python, look for those paths in `git ls-files`.
     - **Never** use `git add -f` on these files, remove them from `.gitignore`, or copy AI Coworker prompts into the project's code, docs or commits.
     - **Already committed?** Tell the user and offer `git rm -r --cached <path>`, which keeps the files on disk. If it was already pushed, say that it stays in the git history. Never rewrite history without a clear yes.

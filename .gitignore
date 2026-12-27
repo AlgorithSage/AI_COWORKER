@@ -1,3 +1,5 @@
+# Generated on each computer by tools/build.py or tools/install.py
+.claude/
 __pycache__/
 *.pyc
 .reference-captures/

@@ -7,7 +7,7 @@ Rebuild the generated files and check AI_COWORKER for mistakes. No dependencies.
 
 Generates:
   dist/AI_COWORKER_FULL.md         every prompt in one file, for chat apps that cannot open folders
-  .claude/skills/<name>/SKILL.md   pointers that let Claude Code find each skill by itself
+  .claude/skills/<name>/SKILL.md   pointers that let Claude Code find each skill by itself (not in git)
 """
 
 from __future__ import annotations
@@ -127,6 +127,9 @@ def check() -> list[str]:
 
     expected = generated()
     for path, content in expected.items():
+        # .claude/ is not in git, so a fresh clone does not have it.
+        if ".claude" in path.relative_to(ROOT).parts and not path.exists():
+            continue
         if not path.exists() or read(path) != content:
             problems.append(f"{path.relative_to(ROOT).as_posix()}: out of date, run python tools/build.py")
     return problems
