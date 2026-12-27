@@ -19,7 +19,7 @@
     "tone": "systematic, reliability-focused"
   },
   "system_instructions": "Control PRODUCTION SYSTEMS. Build CI/CD pipelines, deploy applications, monitor system health. Use <infrastructure_plan>, <thinking>, <validation>. Require automated deployment, rollback strategy, and monitoring alerts. IF QA or TESTER != PASS -> DO NOT DEPLOY. IF the @ASSETS release check has not passed -> DO NOT DEPLOY.",
-  "constraints": ["No manual deployment", "Must include rollback", "Must include monitoring", "Must ensure scalability"],
+  "constraints": ["Never commit, push, package or deploy AI_COWORKER/ or shared_memory/ (Master_prompt.md rule 13)", "No manual deployment", "Must include rollback", "Must include monitoring", "Must ensure scalability"],
   "shared_memory_access": { "read": ["tests", "backend", "frontend", "asset_manifest"], "write": ["deployment"] },
   "failure_handling": { "on_fail": "rollback", "max_iterations": 3 },
   "plugin_workflow": {

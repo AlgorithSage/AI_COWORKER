@@ -227,4 +227,4 @@
 - **Skill (source of truth):** [project-structure-architect/SKILL.md](../project-structure-architect/SKILL.md)
 - **When it runs:** Right after `@ARCH` (before `@FE` or `@BE` create any files), or on-demand for `"where does this file go?"` / `"review/reorganize this repo"`.
 - **Shared memory:** reads `prd`, `architecture` → writes `project_structure`.
-- **Core rule:** Plans the simplest folder structure (Repo layout → Architecture pattern → Folder grouping), dependency rules in symbols (`->`, `x`, `=>`, `..>`), and a 6–10 file placement table. Does **not** move, delete, or create files itself.
+- **Core rule:** Plans the simplest folder structure (Repo layout → Architecture pattern → Folder grouping), dependency rules in symbols (`->`, `x`, `=>`, `..>`), and a 6–10 file placement table. Every plan includes a `.gitignore` that lists `AI_COWORKER/` and `shared_memory/` (`Master_prompt.md` rule 13). Does **not** move, delete, or create files itself.

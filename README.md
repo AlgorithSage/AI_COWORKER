@@ -8,13 +8,21 @@ You do not need to be a developer or learn prompt engineering to use it.
 
 ## Quick start (3 steps)
 
-1. **Open your AI coding tool** (Claude Code, Cursor, Antigravity, Gemini CLI, Copilot, or any chat AI).
-2. **Give it AI Coworker:**
-   - **Coding tools that open folders** (Claude Code, Cursor and similar): copy everything in this folder (except the hidden `.git` folder) into an empty project folder and open it. Most of them read `CLAUDE.md` or `AGENTS.md` by themselves. If yours doesn't, tell it: `Read Master_prompt.md`.
-   - **Chat apps that can't open folders** (ChatGPT, Gemini, Claude chat): attach [dist/AI_COWORKER_FULL.md](dist/AI_COWORKER_FULL.md). That one file contains every agent. `Master_prompt.md` alone is not enough there.
+1. **Add it to your project.** Open a terminal in this folder and run this with the path to your own project folder (new or existing):
+
+   ```bash
+   python tools/install.py "path/to/your-project"
+   ```
+
+   It puts everything in one `AI_COWORKER` folder, keeps your own files as they are, and hides itself from git.
+2. **Open your project** in your AI coding tool (Claude Code, Cursor, Antigravity, Gemini CLI, Copilot). If the tool does not pick it up by itself, tell it: `Read AI_COWORKER/Master_prompt.md`.
 3. **Type:** `initialize`
 
-Already have a project? Copy the folder in, but keep your own `README.md`, `.gitignore`, `CLAUDE.md` and `AGENTS.md`, and add the line `Read Master_prompt.md` to your `CLAUDE.md` or `AGENTS.md`.
+**No Python?** Copy this folder into your project, name it `AI_COWORKER`, and add these two lines to your project's `.gitignore`: `AI_COWORKER/` and `shared_memory/`. Then tell your tool to read `AI_COWORKER/Master_prompt.md`.
+
+**Using a chat app that can't open folders** (ChatGPT, Gemini, Claude chat)? Attach [dist/AI_COWORKER_FULL.md](dist/AI_COWORKER_FULL.md) and type `initialize`.
+
+> **Caution: never commit AI Coworker to your project's git repo.** It is a private tool, and `shared_memory/` can hold client details. The installer adds it to `.gitignore`, and the agents check before every commit. To check yourself, run this in your project: `python AI_COWORKER/tools/install.py . --check`
 
 That is it. The AI will reply with a ready banner and ask you 7 short questions about your project, colors, theme, fonts, and layout. Answer what you care about, skip anything you do not, or just reply:
 
@@ -114,9 +122,10 @@ They use Chrome or Edge if you have it. If not, also run `python -m playwright i
 | [asset-manager/](asset-manager/) | Asks for photos, videos, logos and icons, and checks you are allowed to use them (`@ASSETS`). |
 | [motion-expert/](motion-expert/) | Animation rules and `npx motion-ai` setup guide. |
 | [rapid-randomizer/](rapid-randomizer/) | Keeps new projects, pages, and sections from looking the same. |
-| [shared_memory/](shared_memory/) | Copy this folder into a project to save plans, reports, and design history. |
+| [shared_memory/](shared_memory/) | Blank templates for plans, reports, and design history. The installer adds them to your project. |
 | [dist/AI_COWORKER_FULL.md](dist/AI_COWORKER_FULL.md) | Everything in one file, for chat apps that cannot open folders. |
 | [CLAUDE.md](CLAUDE.md), [AGENTS.md](AGENTS.md) | Load the system by itself in Claude Code and other coding tools. |
+| [tools/install.py](tools/install.py) | Adds AI Coworker to a project and keeps it out of git. |
 | [tools/build.py](tools/build.py) | For maintainers: run it after editing any prompt file. It rebuilds the generated files and checks for mistakes. |
 | [GSD/](GSD/) | Optional step-by-step planning and verification toolkit for bigger builds. |
 
@@ -125,5 +134,5 @@ They use Chrome or Edge if you have it. If not, also run `python -m playwright i
 ## Tips for the best results
 
 - **For small projects:** Stay in one chat.
-- **For bigger projects:** Do planning in one chat, then start a fresh chat for each feature so the AI stays sharp. Copy `shared_memory/` into your project so nothing gets lost between chats.
-- **No need to memorize agent names:** Just describe what you need in plain English, and the AI will switch to the right specialist.
+- **For bigger projects:** Do planning in one chat, then start a fresh chat for each feature so the AI stays sharp. Your plans are saved in `shared_memory/`, so nothing gets lost between chats.
+- **No need to memorize agent names:** Describe what you need in plain English. Agents also step in by themselves when they spot something to improve, and they ask before doing anything big.

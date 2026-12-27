@@ -98,6 +98,8 @@ def check() -> list[str]:
         "Shared_memory_structure.md agents": set(schema["agents"]),
         "Shared_memory_structure.md permissions": set(re.findall(r"^\| `(@[A-Z]+)`", memory, re.M)),
         "agents/ sections": sections,
+        "Master_prompt.md opportunity triggers": set(re.findall(
+            r"\| `(@[A-Z]+)` \|$", master.split("## 3A.", 1)[1].split("\n---", 1)[0], re.M)),
         "Master_prompt.md banner": set(re.findall(r"@[A-Z]+", master.split("READY", 1)[1])),
     }
     for place, found in places.items():
